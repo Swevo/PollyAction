@@ -1,0 +1,33 @@
+{
+  "name": "pollyaction",
+  "version": "1.0.0",
+  "description": "Free retry/backoff wrapper GitHub Action for any CI step — exponential backoff, zero config, MIT licensed.",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "jest",
+    "build": "ncc build src/index.js -o dist --license licenses.txt",
+    "all": "npm run build && npm test"
+  },
+  "keywords": [
+    "github-actions",
+    "retry",
+    "backoff",
+    "resilience",
+    "polly",
+    "ci"
+  ],
+  "author": "Swevo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Swevo/PollyAction.git"
+  },
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "@actions/exec": "^1.1.1"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "^0.44.1",
+    "jest": "^30.4.2"
+  }
+}

@@ -1,0 +1,49 @@
+name: 'PollyAction'
+description: 'Free retry/backoff wrapper for any CI step. Runs a shell command and automatically retries with exponential backoff on failure.'
+author: 'Swevo'
+branding:
+  icon: 'refresh-cw'
+  color: 'blue'
+
+inputs:
+  command:
+    description: 'The shell command to run and retry on failure.'
+    required: true
+  max-attempts:
+    description: 'Maximum number of attempts before giving up.'
+    required: false
+    default: '3'
+  backoff-seconds:
+    description: 'Initial delay (in seconds) before the first retry.'
+    required: false
+    default: '2'
+  backoff-multiplier:
+    description: 'Multiplier applied to the delay after each failed attempt (exponential backoff).'
+    required: false
+    default: '2'
+  max-backoff-seconds:
+    description: 'Upper bound (in seconds) on the delay between retries.'
+    required: false
+    default: '60'
+  timeout-minutes:
+    description: 'Optional per-attempt timeout in minutes. If an attempt exceeds this, it is treated as a failure and retried.'
+    required: false
+    default: '0'
+  shell:
+    description: 'Shell to run the command in (bash, pwsh, sh, cmd).'
+    required: false
+    default: 'bash'
+  working-directory:
+    description: 'Working directory to run the command in.'
+    required: false
+    default: '.'
+
+outputs:
+  attempts:
+    description: 'Number of attempts actually made.'
+  succeeded:
+    description: '"true" if the command eventually succeeded, "false" otherwise.'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
