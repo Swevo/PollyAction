@@ -1,5 +1,5 @@
 name: 'PollyAction'
-description: 'Free retry/backoff wrapper for any CI step. Runs a shell command and automatically retries with exponential backoff on failure.'
+description: 'Retry any CI step with exponential backoff. Free, zero-config, MIT licensed.'
 author: 'Swevo'
 branding:
   icon: 'refresh-cw'
